@@ -1,0 +1,44 @@
+name: CI/CD - Tests & Package Build
+
+# Se ejecuta automáticamente cuando hay:
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Clonar el repositorio
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Configurar Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'   # Puedes usar 18 o 20
+
+      # 3. Instalar dependencias
+      - name: Install dependencies
+        run: npm install
+
+      # 4. Ejecutar pruebas unitarias
+      - name: Run tests
+        run: npm test
+
+      # 5. Crear el paquete (npm pack)
+      - name: Build package
+        run: |
+          npm pack
+          echo "PACKAGE_FILE=$(ls *.tgz)" >> $GITHUB_ENV
+
+      # 6. Subir el artefacto generado
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-artifact
+          path: '*.tgz'

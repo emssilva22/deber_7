@@ -1,0 +1,22 @@
+{
+  "name": "deber-7-cicd",
+  "version": "1.0.0",
+  "description": "Proyecto de ejemplo para demostrar el ciclo completo de CI/CD con pruebas y construcción de package.",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest --runInBand",
+    "build": "npm pack"
+  },
+  "keywords": [
+    "ci-cd",
+    "github-actions",
+    "nodejs",
+    "pipeline",
+    "example"
+  ],
+  "author": "erick",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
